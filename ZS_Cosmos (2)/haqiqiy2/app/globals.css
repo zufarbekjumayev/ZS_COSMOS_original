@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 5.9% 10%;
+    --radius: 0.5rem;
+
+    /* Telegram colors */
+    --telegram-primary: 210 100% 56%;
+    --telegram-secondary: 210 100% 50%;
+    --telegram-light-bg: 0 0% 100%;
+    --telegram-light-sidebar: 240 4.8% 95.9%;
+    --telegram-light-text: 240 10% 3.9%;
+    --telegram-dark-bg: 215 28% 17%;
+    --telegram-dark-sidebar: 215 32% 15%;
+    --telegram-dark-text: 0 0% 98%;
+  }
+
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Message animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-new {
+  animation: fadeIn 0.15s ease-out forwards;
+}
+
+/* Telegram color utilities */
+.bg-telegram-primary {
+  background-color: hsl(var(--telegram-primary));
+}
+
+.text-telegram-primary {
+  color: hsl(var(--telegram-primary));
+}
+
+.bg-telegram-light-bg {
+  background-color: hsl(var(--telegram-light-bg));
+}
+
+.bg-telegram-dark-bg {
+  background-color: hsl(var(--telegram-dark-bg));
+}
+
+.text-telegram-light-text {
+  color: hsl(var(--telegram-light-text));
+}
+
+.text-telegram-dark-text {
+  color: hsl(var(--telegram-dark-text));
+}
+
+/* Message interaction animations */
+.message-hover {
+  transition: all 0.2s ease-in-out;
+}
+
+.message-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Reaction button animations */
+.reaction-button {
+  transition: all 0.15s ease-in-out;
+}
+
+.reaction-button:hover {
+  transform: scale(1.05);
+}
+
+.reaction-button:active {
+  transform: scale(0.95);
+}
+
+/* Edit mode styling */
+.message-editing {
+  animation: pulse-border 2s infinite;
+}
+
+@keyframes pulse-border {
+  0%,
+  100% {
+    border-color: hsl(var(--telegram-primary));
+  }
+  50% {
+    border-color: hsl(var(--telegram-secondary));
+  }
+}
+
+/* Loading states */
+.loading-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Message status indicators */
+.message-status {
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.message-status:hover {
+  opacity: 1;
+}
+
+/* Improved scrollbar for message area */
+.messages-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.messages-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+.messages-container::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
